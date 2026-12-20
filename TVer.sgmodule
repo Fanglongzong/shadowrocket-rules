@@ -1,26 +1,21 @@
-
 #!name=TVer
-#!desc=TVer 主站、视频播放后端及相关服务分流
+#!desc=TVer 日本电视服务分流至日本节点
 #!author=Personal
-#!homepage=https://tver.jp
 
 [Rule]
 
-# ── 核心：TVer 主站 + 接口 + 各电视台 VOD/Live CDN ──
-DOMAIN-SUFFIX,tver.jp,PROXY
+# ── TVer 主站 + 接口 + 各电视台 VOD/Live CDN ──
+DOMAIN-SUFFIX,tver.jp,日本节点
 
-# ── 核心：TVer 视频播放后端（manifest / key / VTT / EPG / SS-AD）──
-DOMAIN-SUFFIX,streaks.jp,PROXY
+# ── TVer 视频播放后端 ──
+DOMAIN-SUFFIX,streaks.jp,日本节点
 
-# ── 功能相关：TVer 自己的 Firebase 项目 + FOD 封面图 ──
-DOMAIN,firebaseremoteconfig.googleapis.com,PROXY
-DOMAIN,firebaseinstallations.googleapis.com,PROXY
-DOMAIN,asset.catalog.play.jp,PROXY
+# ── TVer Firebase + FOD 封面图 ──
+DOMAIN,firebaseremoteconfig.googleapis.com,日本节点
+DOMAIN,firebaseinstallations.googleapis.com,日本节点
+DOMAIN,asset.catalog.play.jp,日本节点
 
 # ── 可选：广告 / 统计 / 监控域名 ──
-# 如需屏蔽广告，可取消下面对应规则的注释
-# 注意：部分域名可能涉及正常播放或统计功能
-
 # DOMAIN-SUFFIX,nr-data.net,REJECT
 # DOMAIN-SUFFIX,google-analytics.com,REJECT
 # DOMAIN-SUFFIX,googleadservices.com,REJECT
